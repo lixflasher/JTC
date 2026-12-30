@@ -11,9 +11,9 @@ import ssl
 import zlib
 
 ROOT = Path(__file__).resolve().parent
-UI_FILES = """app.css app.js base.css geometry.js icons.js index.html jtc.ico
-LUCIDE-LICENSE.txt marking.js raster.js refine.css review.js scene.css scene.js studio.css
-taxonomy.js viewer.css viewer.js""".split()
+UI_FILES = """app.css app.js base.css geometry.js gsap.min.js icons.js index.html jtc.ico
+LUCIDE-LICENSE.txt marking.js motion.js MOTION-LICENSES.txt raster.js refine.css review.js
+rive.min.js scene.css scene.js ScrambleTextPlugin.min.js studio.css taxonomy.js viewer.css viewer.js""".split()
 
 
 def record_bundle(app,version):
@@ -63,7 +63,12 @@ def build(dest):
     for name in ("使用教程.html","setup-cis.ps1","Setup-CIS.cmd","README.md","LICENSE","check-jtc.ps1","Check-JTC.cmd"):
         shutil.copyfile(ROOT/name, app/name)
     readme=app/"README.md"
-    readme.write_text(readme.read_text(encoding="utf-8").replace("(src/ui/LUCIDE-LICENSE.txt)", "(notices/lucide.txt)"),encoding="utf-8")
+    readme.write_text(
+        readme.read_text(encoding="utf-8")
+        .replace("(src/ui/LUCIDE-LICENSE.txt)", "(notices/lucide.txt)")
+        .replace("(src/ui/MOTION-LICENSES.txt)", "(notices/motion-licenses.txt)"),
+        encoding="utf-8",
+    )
     notes = app/"notices"
     notes.mkdir()
     shutil.copyfile(Path(sys.base_prefix)/"LICENSE.txt", notes/"python.txt")
@@ -71,6 +76,7 @@ def build(dest):
     license_file = next(f for f in dist.files if f.name=="COPYING.txt" and ".dist-info/" in f.as_posix())
     shutil.copyfile(dist.locate_file(license_file),notes/"pyinstaller.txt")
     shutil.copyfile(ROOT/"src/ui/LUCIDE-LICENSE.txt",notes/"lucide.txt")
+    shutil.copyfile(ROOT/"src/ui/MOTION-LICENSES.txt",notes/"motion-licenses.txt")
     from src.jtc_version import VERSION
     versions=[f"JTC {VERSION} · Windows x64","Python "+sys.version.split()[0], "PyInstaller "+dist.version,
               "pyinstaller-hooks-contrib "+distribution("pyinstaller-hooks-contrib").version,

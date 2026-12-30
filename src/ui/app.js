@@ -104,6 +104,32 @@ function updateCharge(done){
   bar.setAttribute('aria-valuenow',pct);
   bar.setAttribute('aria-valuetext',done+' / '+batch.length+' 已处理，需处理 '+failed+' 颗');
   $('energy').style.transform='scaleX('+(done/batch.length)+')';
+  if(window.jtcHud){
+    if(running){
+      const cur=batch.find(j=>j.state==='run');
+      window.jtcHud.setRun({active:true,done,total:batch.length,code:cur?.code||'',stage:cur?.detail||'转换中'});
+    }else{
+      window.jtcHud.setRun({active:false});
+      const focusErr=()=>{
+        $('queueWrap').hidden=false;
+        const btn=$('queueList').querySelector('.b-failed')?.closest('.queue-row')?.querySelector('button');
+        btn?.focus();
+      };
+      if(state==='complete'){
+        const added=batch.filter(j=>j.state==='added').length;
+        const reused=batch.filter(j=>j.state==='reused').length;
+        const detail=[added?'新增 '+added:'',reused?'复用 '+reused:''].filter(Boolean).join(' / ');
+        window.jtcHud.showReceipt('complete','✓ 入库完成'+(detail?' · '+detail:''),null);
+      }else if(state==='partial'){
+        window.jtcHud.showReceipt('partial','✕ 部分中断 · 失败 '+failed+' 颗',focusErr);
+      }else if(state==='failed'){
+        window.jtcHud.showReceipt('failed','✕ 导入中断 · 失败 '+failed+' 颗',focusErr);
+      }else{
+        window.jtcHud.showReceipt('','',null);
+      }
+      syncHudTelemetry();
+    }
+  }
 }
 function badge(s){
   const colors={blocked:'failed',pending:'failed',paused:'wait',ready:'added',existing:'reused',stored:'wait',checking:'run',unchecked:'wait',skipped:'wait'};
@@ -137,6 +163,8 @@ function invalidate(){
   if(batch.length&&!records.has(selected))renderTable();
   if(preview&&batch.length)$('chipFeedback').dataset.stale='1';
   batch=[];preview=false;$('queueWrap').hidden=true;
+  window.jtcHud?.setRun({active:false});
+  window.jtcHud?.showStamp('','');
   if(view==='batch')changeTab('all');
   updateBanner();
 }
@@ -812,12 +840,63 @@ function drawer(name){
   if(name)$(name).querySelector('.drawer-close').focus();
   else if(returnTo){returnTo.focus();returnTo=null}
 }
+function syncHudTelemetry(){
+  if(!window.jtcHud)return;
+  const env=libraryError?'库异常':readOnly?'只读':personal?'CIS 就绪':'独立库';
+  const failCount=batch.filter(j=>['failed','pending'].includes(j.state)).length;
+  window.jtcHud.setTelemetry({
+    count:records.size,
+    env,
+    alertText:failCount?'异常 '+failCount:libraryError?'体检异常':'',
+    onAlert:()=>{
+      if(failCount)$('recentFailures').click();
+      else $('health').click();
+    },
+  });
+}
+function bindDesktopHud(){
+  if(!window.jtcHud)return;
+  window.jtcHud.bindCommand({
+    findPart:code=>records.get(code),
+    countMatches:dec=>{
+      const norm=v=>String(v||'').replace(/\s+/g,'').replace('μ','µ').toLowerCase();
+      const targets=[dec.r,dec.c].filter(Boolean).map(norm);
+      let n=0;
+      for(const p of records.values()){
+        const vals=[p.value,p.specs?.Resistance,p.specs?.Capacitance].filter(Boolean).map(norm);
+        if(vals.some(v=>targets.includes(v)))n++;
+      }
+      return n;
+    },
+    onSelectPart:part=>{
+      changeTab('all');inspect(part,true);
+      const row=$('partsBody').querySelector('[aria-selected="true"]');
+      row?.scrollIntoView({block:'nearest'});
+    },
+    onEnqueue:text=>{
+      const t=text.trim();
+      if(!t||running||readOnly)return;
+      if(/^https?:\/\//i.test(t)){
+        const id=pageId(t);
+        if(id){input.value='https://item.szlcsc.com/'+id+'.html';identifyPage();return}
+        setHint('请单独粘贴国内立创商城数字详情链接。',true);return;
+      }
+      if(isTable(t)){openBom(t);return}
+      collect(t);input.focus();
+    },
+    onOpenMarking:text=>openMarking(text),
+    onSearch:text=>{$('searchInput').value=text;changeTab('all');$('searchInput').focus()},
+  });
+  syncHudTelemetry();
+}
+if(window.jtcHud)bindDesktopHud();
+else document.addEventListener('jtc-hud-ready',bindDesktopHud,{once:true});
 function render(){
   const parts=path.split('\\');
   $('targetPathText').textContent=path.length>34&&parts.length>3?[parts[0],'…',...parts.slice(-2)].join('\\'):path;
   $('targetPathText').title=path;
   $('pathLabel').textContent=path?(personal?'个人 CIS':'独立库'):'请重选目标库';
-  renderTokens();renderTable();drawer();
+  renderTokens();renderTable();drawer();syncHudTelemetry();
 }
 function changeTab(key){
   view=key;filter='all';setPressed('statusSeg','st',filter);
@@ -1017,7 +1096,7 @@ $('btnInspToggle').onclick=()=>drawer('inspector');
 $('btnSideToggle').onclick=()=>drawer('sidebar');
 $('backdrop').onclick=()=>drawer();
 for(const b of all('[data-view]'))b.onclick=()=>changeTab(b.dataset.view);
-for(const b of all('[data-cad]'))b.onclick=()=>{pcb=b.dataset.cad==='pcb';setPressed('cadSeg','cad',b.dataset.cad);inspect(records.get(selected)||catalog.get(selected))};
+for(const b of all('[data-cad]'))b.onclick=()=>{const next=b.dataset.cad==='pcb';const changed=next!==pcb;pcb=next;setPressed('cadSeg','cad',b.dataset.cad);inspect(records.get(selected)||catalog.get(selected));if(changed)window.jtcHud?.wipeCad(!pcb)};
 for(const b of all('[data-st]'))b.onclick=()=>{filter=b.dataset.st;setPressed('statusSeg','st',filter);renderTable()};
 $('searchInput').oninput=renderTable;
 $('btnClearSearch').onclick=()=>{$('searchInput').value='';renderTable();$('searchInput').focus()};

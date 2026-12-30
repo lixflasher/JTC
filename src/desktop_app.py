@@ -29,7 +29,7 @@ ASSETS = {"/":("index.html","text/html"),"/app.js":("app.js","text/javascript"),
 
 
 for mime,names in (
-    ("text/javascript","icons.js taxonomy.js scene.js lime.js lime/motion.js viewer.js raster.js review.js marking.js"),
+    ("text/javascript","icons.js taxonomy.js gsap.min.js ScrambleTextPlugin.min.js rive.min.js motion.js scene.js lime.js lime/motion.js viewer.js raster.js review.js marking.js"),
     ("text/css","base.css scene.css refine.css studio.css viewer.css"),
     ("image/jpeg","still.jpg"), ("video/mp4","star.mp4"),
 ):
@@ -167,7 +167,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length",str(len(body)))
         self.send_header("Cache-Control","no-store")
         self.send_header("X-Content-Type-Options","nosniff")
-        self.send_header("Content-Security-Policy","default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data:")
+        self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data:")
         try:
             self.end_headers()
             self.wfile.write(body)

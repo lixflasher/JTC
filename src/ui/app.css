@@ -238,3 +238,23 @@
   #bomDialog .dlg-foot button{min-width:0;min-height:32px;padding:5px 9px;font-size:12px}
   .review-note{padding:6px 12px;gap:2px}
 }
+
+/* Star theme desktop-only dialog & tool polish (Terminal × Pop Art) */
+[data-theme=star] .marking-result{border-block:2px solid var(--line-strong)}
+[data-theme=star] .marking-result section:first-child b{color:var(--pop-yellow)}
+[data-theme=star] .marking-result section:last-child b{color:var(--accent)}
+[data-theme=star] .marking-part{border-radius:2px;border:1px solid transparent}
+[data-theme=star] .marking-part:hover,[data-theme=star] .marking-part:focus-visible{background:var(--active);border-color:var(--accent)}
+[data-theme=star] .health-list section{border-bottom:1.5px solid #26305c}
+[data-theme=star] .health-list .badge.b-added{background:var(--ok-soft);color:var(--ok);border:1.5px solid var(--ok)}
+[data-theme=star] .failure-tools input{border-radius:2px;border:1.5px solid var(--line-strong);background:#090b1a}
+[data-theme=star] .failure-tools input:focus{border-color:var(--pop-magenta);box-shadow:3px 3px 0 var(--pop-magenta);outline:none}
+[data-theme=star] .failure-list section{border-bottom:1.5px solid #26305c}
+[data-theme=star] #bomDialog{border:2px solid var(--accent);box-shadow:5px 5px 0 var(--pop-magenta);border-radius:2px}
+[data-theme=star] .review-search{border-radius:2px;border:1.5px solid var(--line-strong);background:#090b1a}
+[data-theme=star] .zoom-tools{background:#121836;border-top:1.5px solid var(--line)}
+[data-theme=star] .zoom-tools button{border-radius:2px;border:1px solid transparent;font-family:var(--mono),var(--font)}
+[data-theme=star] .zoom-tools button:hover{background:var(--active);border-color:var(--accent);color:var(--accent)}
+[data-theme=star] .inspector-foot{background:#090b1a;border-top:2px solid var(--line)}
+[data-theme=star] .edit-groups label{border-radius:2px}
+[data-theme=star] .group-picker .nav-item{border-radius:2px}

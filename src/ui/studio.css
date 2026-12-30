@@ -99,19 +99,26 @@
 @media(max-width:620px){.group-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.group-picker .nav-item{padding:6px;font-size:12px}.group-picker .count-pill{min-width:16px;padding:1px 4px}.group-picker .nav-left{gap:4px}}
 @media(max-width:380px){.group-picker .nav-item{white-space:normal}.group-picker{gap:4px}}
 @media(max-height:570px){.group-picker{max-height:55vh;overflow-y:auto}}
-/* Source-only theme. Keep the import drop target, give the table more space. */
+/* Source-only solid HUD band. Keep the terminal HUD, telemetry and import drop target. */
 #window, .main-col:has(#queueWrap:not([hidden])) #window {
- height:48px;display:flex;align-items:center;justify-content:space-between;
+ height:96px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;
+ gap:8px;padding:8px 10px;position:relative;
  background:linear-gradient(100deg,#183752,#17435f 47%,#126779);
- border:1px solid var(--edge);border-radius:13px;padding:0 9px;
+ border:1px solid var(--edge);border-radius:12px;box-shadow:none;
 }
-[data-theme=star] #window{background:linear-gradient(110deg,#142141,#223463 55%,#214762)}
+[data-theme=star] #window, .main-col:has(#queueWrap:not([hidden])) [data-theme=star] #window,
+[data-theme=star] .main-col:has(#queueWrap:not([hidden])) #window{
+ border-radius:6px;border:1px solid #354778;border-bottom:2px solid #2CE6C8;
+ background:linear-gradient(110deg,#0D1126,#151F43 58%,#16324B);box-shadow:none;
+}
 [data-theme=lime] #window{background:linear-gradient(110deg,#1e455d,#19698b)}
-#window::after{position:static;transform:none;display:block;content:'JTC   /   16.6';
- background:none;color:#d8faff;font:600 12px var(--mono);letter-spacing:.1em;
- margin-right:8px;width:auto;height:auto;opacity:1}
-#window::before,#window .frame-mark{display:none}
-#window .banner-action{position:static;min-height:30px;display:flex;gap:6px;background:#ffffff17;border-color:#ffffff42;box-shadow:none}
+[data-hud=off] #window, .main-col:has(#queueWrap:not([hidden])) [data-hud=off] #window,
+[data-hud=off] .main-col:has(#queueWrap:not([hidden])) #window{
+ height:44px;min-height:44px;justify-content:center;
+}
+[data-hud=off] #window .hud-bottom{display:none}
+#window::before,#window::after,#window .frame-mark,#winGrip{display:none}
+#window .banner-action{position:static;min-height:28px;display:flex;gap:6px;background:#ffffff17;border-color:#ffffff42;box-shadow:none}
 #window .banner-action:hover{background:#ffffff29}
 #window .banner-action[data-action=error]{background:#902547}
 #window #dropHint{inset:0}

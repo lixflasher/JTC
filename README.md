@@ -6,10 +6,10 @@
 
 | 版本 | 适用场景 |
 | --- | --- |
-| **[标准版（默认，无壁纸）](https://github.com/lixflasher/JTC/releases/download/v0.3.0-preview.4/JTC-win64.zip)** | 三套纯色主题，仓库源码默认构建此版 |
-| [壁纸版（可选）](https://github.com/lixflasher/JTC/releases/download/v0.3.0-preview.4/JTC-win64-wallpaper.zip) | 内置星瞳、花田、酸橙，可暂停动画或在外观设置中关闭壁纸 |
+| **[标准版（默认，无壁纸）](https://github.com/lixflasher/JTC/releases/download/v0.3.0-preview.5/JTC-win64.zip)** | 三套纯色主题，仓库源码默认构建此版 |
+| [壁纸版（可选）](https://github.com/lixflasher/JTC/releases/download/v0.3.0-preview.5/JTC-win64-wallpaper.zip) | 内置星瞳、花田、酸橙，可暂停动画或在外观设置中关闭壁纸 |
 
-两版导入功能相同，任选一个即可。请在[发布页](https://github.com/lixflasher/JTC/releases/tag/v0.3.0-preview.4)核对 SHA256SUMS.txt。两个包都不含 Cadence、许可或预置器件库。请先用空白工程试装，另一台全新环境上的首次数据源注册、按 Z 放件和卸载仍待验证。
+两版导入功能相同，任选一个即可。请在[发布页](https://github.com/lixflasher/JTC/releases/tag/v0.3.0-preview.5)核对 SHA256SUMS.txt。两个包都不含 Cadence、许可或预置器件库。请先用空白工程试装，另一台全新环境上的首次数据源注册、按 Z 放件和卸载仍待验证。
 
 **壁纸声明**　壁纸版的图片、视频及场景素材均来源于网络，仅供学习使用，版权归原作者所有。如有侵权，请原作者或权利人通过 [GitHub Issues](https://github.com/lixflasher/JTC/issues) 联系维护者并注明涉及的素材，我们将立即删除。请勿在公开反馈中提交个人证件或联系方式。
 
@@ -53,7 +53,7 @@
 
 ## 许可
 
-JTC 自有代码与文档使用 [MIT 许可证](LICENSE)。网图、视频、场景素材及其他第三方内容均不在该授权范围内。Lucide 图标遵循其 [ISC 许可](src/ui/LUCIDE-LICENSE.txt)。便携包的第三方许可见 notices 目录。Cadence 软件、商城数据、器件模型和规格书的使用与再分发须遵守各自条款。
+JTC 自有代码与文档使用 [MIT 许可证](LICENSE)。网图、视频、场景素材及其他第三方内容均不在该授权范围内。Lucide 图标遵循其 [ISC 许可](src/ui/LUCIDE-LICENSE.txt)。离线动效依赖 GSAP 3.15.1（Standard "no charge" license）与 `@rive-app/canvas-single` 2.61.0（MIT），详见 [动效组件许可说明](src/ui/MOTION-LICENSES.txt)。便携包的第三方许可见 notices 目录。Cadence 软件、商城数据、器件模型和规格书的使用与再分发须遵守各自条款。
 
 ## 从干净源码验证和构建
 

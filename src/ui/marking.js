@@ -1,7 +1,7 @@
 'use strict';
 
 // Keep the search separate from the import draft and the BOM's explicit choices.
-function openMarking(){
+function openMarking(initialText){
   if(running)return;
   const box=element('div','','marking-tool');
   const bar=element('div','','marking-entry');
@@ -9,7 +9,8 @@ function openMarking(){
   field.type='text';field.maxLength=40;field.autocomplete='off';field.spellcheck=false;
   field.setAttribute('aria-label','输入丝印或带单位的标称值');
   field.placeholder='丝印或标称值';
-  field.value=$('searchInput').value.trim().slice(0,40)||'104';
+  const preset=typeof initialText==='string'?initialText.trim():'';
+  field.value=(preset||$('searchInput').value.trim()).slice(0,40)||'104';
   const result=element('div','','marking-result');
   result.setAttribute('role','status');
   const matches=element('div','','marking-matches');
@@ -88,9 +89,6 @@ function openMarking(){
   };
   field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();query()}};
   bar.append(field);
-  for(const sample of ['104','1003','01D','4K7','0.1 µF']){
-    bar.append(action(sample,()=>{field.value=sample;field.select();query()},'btn-secondary btn-xs mono'));
-  }
   box.append(bar,result,matches,note);
   dialog('丝印查值',[box],'关闭');
   $('modal').addEventListener('close',()=>{clearTimeout(timer);++revision},{once:true});

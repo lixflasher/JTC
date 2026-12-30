@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JTC 使用教程 · 从第一颗器件到个人 CIS</title>
+<style>
+:root{--blue:#304dad;--ink:#20324e;--line:#d9e3f2;background:#f2f6fc;color:var(--ink);font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{max-width:910px;margin:2rem auto;padding:0 1rem}
+header,section{padding:1.75rem 2.3rem;background:white;border-radius:16px;border:1px solid var(--line);margin:1rem 0}
+header{background:linear-gradient(110deg,#172f65,#304dad);color:white;border:0}
+header p{color:#e4eeff}header small{font-weight:bold;letter-spacing:.16em;color:#b8e9ff}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{background:#ffffff17;border:1px solid #ffffff52;padding:.25rem .8rem;border-radius:9px;text-decoration:none;color:#fff}
+nav a:hover,nav a:focus-visible{background:white;color:var(--blue)}
+h1,h2,p{margin:0 0 .8rem}h1{font-size:1.75rem;line-height:1.45;margin-top:.45rem}
+h2{font-size:1.3rem;color:var(--blue)}h3{font-size:1.05rem;margin:1.4rem 0 .4rem}
+b{font-weight:650}li{margin-bottom:.5rem}ol,ul{padding-left:1.45rem}li::marker{font-weight:700;color:var(--blue)}
+a{color:var(--blue)}code,kbd{background:#edf2fb;padding:.1em .35em;border-radius:5px;font: .94em/1.6 Consolas,monospace;overflow-wrap:anywhere}
+kbd{border:1px solid #c2d0e5;box-shadow:0 1px #a8bbd7}
+aside{border-left:4px solid #dc902a;padding:.65rem 1rem;color:#573b1e;background:#fff7e9}
+pre{white-space:pre;overflow-x:auto;background:#182f51;color:#e4f2ff;padding:1rem;border-radius:10px;font:14px/1.8 Consolas,monospace;tab-size:12}
+dl{display:grid;grid-template-columns:10rem 1fr;gap:.6rem 1rem}dt{color:var(--blue);font-weight:650}dd{margin:0}
+label{display:block;padding:.6rem;border-bottom:1px solid var(--line);cursor:pointer}input{accent-color:var(--blue);margin-right:.65rem}
+label:has(input:checked){color:#156354;background:#ecf8f4}
+@media(max-width:610px){header,section{padding:1.2rem}dl{display:block}dd{margin-bottom:.8rem}body{margin:.6rem auto}}
+@media print{body,header,header p,header small,pre{color:black;background:white}nav{display:none}section{padding:1em 0;border:0}h2,h3{break-after:avoid}li,aside,label{break-inside:avoid}}
+</style>
+<header>
+<small>JTC　/　CAPTURE CIS + ALLEGRO　16.6</small>
+<h1>从第一颗器件到个人 CIS</h1>
+<p>第一次试用，请准备一个空白测试工程。先核对一颗，再处理整张表。</p>
+<nav><a href="#first">首次导入</a><a href="#place">按 Z 放件</a><a href="#project">导出项目库</a><a href="#bom">核对 BOM</a><a href="#fix">处理异常</a><a href="#check">试装清单</a></nav>
+</header>
+<section id="first">
+<h2>选择版本</h2>
+<p>默认下载 <b>JTC-win64.zip</b>，不含壁纸。可选的 <b>JTC-win64-wallpaper.zip</b> 提供星瞳、花田和酸橙场景。点击暂停可停止动态效果，在外观设置中将壁纸强度调到“关”即可隐藏壁纸。两版导入步骤相同，任选一个并单独解压。</p>
+<aside>壁纸图片、视频及场景素材均来源于网络，仅供学习使用，版权归原作者所有。如有侵权，请原作者或权利人通过 <a href="https://github.com/lixflasher/JTC/issues">GitHub Issues</a> 联系维护者，我们将立即删除。MIT 许可证仅适用于项目自有代码与文档，网图和第三方内容除外。</aside>
+<h2>01　导入一颗电阻</h2>
+<ol>
+<li>将 Windows 包完整解压到固定、可写、支持硬链接的本地目录，例如 NTFS 磁盘上的 <code>D:\JTC</code>。保留 runtime 文件夹。请勿覆盖已有工具或安装到 Cadence 目录中。</li>
+<li>初次试装或程序打不开时，双击 <b>Check-JTC.cmd</b>。看到 <code>FILES_OK</code> 表示清单内的文件内容一致。缺失、变动或无法读取时，先保留原目录，在新目录重新解压完整 ZIP。脚本无需 Python，也不打开 CAD 或个人库。</li>
+<li>双击 <b>JTC.exe</b>，点左侧 <b>环境与库体检</b>。若缺少 CDSROOT，点 <b>指定 16.6 安装目录</b>，选包含 tools 的可信安装目录，仅本次运行有效。检查结果不包含许可测试。</li>
+<li>核对顶部的目标库。默认个人 CIS 位于 <code>outputs\JLC_CIS</code>。改选其他空目录时只生成 OLB 和 PCB 文件，不同步个人 CIS。</li>
+<li>输入 <code>C25804</code>，点 <b>预检</b>，检查型号、阻值和封装。点 <b>引脚对照</b>，选 1 脚，两侧应同时突出同一个脚号。也可以输入名称，按方向键逐个检查同名引脚。PCB 为顶视图，尺寸单位为 mm。</li>
+<li>核对数据手册后点 <b>导入器件</b>，等待“新增”。再次提交同一料号应显示“复用”。有工艺或符号复核提示时，按手册核对尺寸、极性和钢网。</li>
+</ol>
+<h3>从国内商城复制链接</h3>
+<p>可直接粘贴“商品编号：C25804”这一行。若复制的是 <code>https://item.szlcsc.com/26547.html</code> 这样的链接，请单独粘贴，按回车或点击 <b>识别链接</b> 联网。核对 C 编号、型号和封装后点 <b>加入料号</b>，再正常预检。地址中的数字是商品页编号，不能在前面加 C 当作料号使用。</p>
+<p>页面要求登录、跳转或信息不完整时，在自己的浏览器打开页面，复制商品编号即可。无需向工具提供登录信息。</p>
+<aside>模型预检会把需要查询的料号发给模型服务，链接识别和规格查询会访问商城，3D 外观需要模型标识。原始 BOM 由本机处理。请遵守所在单位的物料保密要求。</aside>
+</section>
+<section id="place">
+<h2>02　让 Capture 和 Allegro 找到器件</h2>
+<h3>首次配置你的个人 CIS 库</h3>
+<p>需要可用的 Capture CIS 和 Allegro 16.6 许可、Windows PowerShell、32 位 Jet 4.0、ADOX 和 Access MDB 驱动。默认库首次成功入库后，保存并正常退出日常 Capture，双击 <code>Setup-CIS.cmd</code>。核对显示的数据库是本目录的 <code>outputs\JLC_CIS\JLC_Personal.mdb</code>，再输入 <code>JTC</code> 确认。直接回车取消。只检查状态可运行 <code>Setup-CIS.cmd -CheckOnly</code>。</p>
+<aside>已有同名数据源指向别处时，请从原 JTC 目录使用个人 CIS。不要删除或重定向已有数据源。公司策略禁止执行脚本时，请联系管理员。</aside>
+<p><code>SETUP_READY</code> 表示检查通过但未创建。<code>DSN_CONFLICT</code> 表示已有同名配置，请保留它。若提示个人 DBC 不匹配、文件为空、有其他链接或确认期间库发生变化，请停止配置，回到工作台点“环境与库体检”。确认导入结束且目录正确后再试。</p>
+<h3>按 Z 放到空白原理图</h3>
+<p>点 <b>打开个人 CIS</b>。在新建的测试工程原理图页按 <kbd>Z</kbd>，展开 <b>JLC_Personal_166 → JLC_Parts</b>，即可看到你的个人 CIS 库。在 Resistor 中选择 C25804，落图并试接两端。新件未出现时切换一次分类再返回。在旧窗口新建一页仍沿用该窗口的 CIS 配置。</p>
+<p>只用原理图库时，按 <kbd>P</kbd> 打开 Place Part，添加一次目标库的 <code>JLC_Library.olb</code> 即可。不要逐个添加 cis_symbols 中的文件。</p>
+<h3 id="project">只带走一个项目用到的器件</h3>
+<ol>
+<li>勾选已入库的器件，点击 <b>导出项目库</b>。切换分类和搜索会保留勾选。请核对弹窗里的完整清单，留意“筛选外”标记。</li>
+<li>选择本机的保存位置，避开 JTC 库目录和 Cadence 安装目录。工具会新建带日期的子目录。点 <b>复制目录</b>，在文件管理器打开它。重复导出会生成新目录，取消时保留勾选。</li>
+<li>把整个子目录一起保留。在空白工程中按 <kbd>P</kbd>，用 <b>Add Library</b> 添加里面唯一的 <code>JTC_*.olb</code>，按 <code>parts.csv</code> 的原理图符号列找件。将同级的 <code>pcb</code> 加入独立测试环境的两个搜索路径，按下文核对。</li>
+</ol>
+<aside>项目库包含所选定义的独立副本和必要的 PCB 文件，多个器件共享的封装只保存一次。它不包含个人数据库、DSN、工程和诊断记录，不能用来恢复个人 CIS。<code>SHA256SUMS.txt</code> 可供核对复制前后的文件内容。属性中有厂商和料号等资料，对外提供前须核对保密要求和授权。</aside>
+<h3>在 Allegro 核对</h3>
+<p>在隔离测试环境将目标库的 <code>pcb</code> 目录追加到 <code>psmpath</code> 和 <code>padpath</code>，保留原路径。按器件的 PCB Footprint 属性定位封装，在测试板放置、保存再打开。核对 1 脚方向、孔槽、丝印、阻焊与锡膏层。3D 外观仅作参考，建议用 JTC 的查看器。</p>
+</section>
+<section id="bom">
+<h2>03　处理一张物料表</h2>
+<p>从 Excel 复制含表头的多行到料号框，或点 <b>BOM / TXT</b>。可直接读未加密、无宏的 XLSX（最大 4 MB），多表时选择一张可见工作表。相关列含公式、错误值或隐藏行时，请核对原表后另存一份纯值副本。CSV、TSV 和纯料号 TXT 上限 64,000 字节，支持 UTF-8 和 GB18030。</p>
+<h3>可复制到输入框的练习表</h3>
+<pre id="sample">位号	立创编号	器件值	封装	DNP
+R1	C25804	10kΩ	0603	0
+R2	C25804	10kΩ	0603	0
+C1	C5137636	100nF	0603	0
+R3		10kΩ	0603	0
+U1				1</pre>
+<p>R1 和 R2 合并为一颗，C1 按料号核对，R3 待补号，U1 不贴装。缺号时可凭“位号与型号”或“位号、器件值与封装”查本库候选。需自行选定，可撤销。只影响核对单，不改动源文件。</p>
+<ol>
+<li>先看核对单。使用立创编号、LCSC Part # 或 JLCPCB Part #，两个供应商编号列不一致时拦截。每批最多 100 个不同料号、1,000 条核对结果、展开后 10,000 个位号。所选表格的 BOM 字段总计不超过 64,000 字符。</li>
+<li>支持 <code>R1-R12</code>、<code>C008~C011</code> 这样的同前缀升序范围。两端写全，前导零宽度保持一致。搜索 R9 可以找到范围内的该位号。筛选只改变显示，预检和导入若包含未显示的项，会提示确认。CSV 始终导出整张核对单。</li>
+<li>预检新料号。可选 MPN、器件值、封装、额定电压和精度列。型号保留后缀。额定参数按相等核对，明确冲突时请修正原表。参数缺失时可重查商城或对照原厂手册后人工确认。“未自动核对”需自行复核。</li>
+<li>点行查看图形和差异。可停止预检，稍后继续。点 <b>只导入通过项</b> 只提交核对通过的新料号。库内已有件保留原样。“只看问题”只改变显示。</li>
+<li>若后面还有排队的料号，可点 <b>暂停导入</b>，当前器件会先处理完。点 <b>继续 N 颗</b>，核对目录和料号后确认。只会继续未尝试项及网络、服务、权限、16.6 加载等可恢复的故障项。请先排除相应原因。CIS 待同步、脚号冲突等需单独处理。</li>
+<li>暂停队列只保留在当前运行的最近一批。切换目录、开启下一批或关闭工具前，先导出需要的核对单。另一个窗口切库后，刷新并核对当前窗口的目标路径再提交。</li>
+<li>从 <b>查看核对单</b> 导出 CSV。刷新、换库、开始下一批或退出之前先导出。核对单含位号、型号和料号，请留在本机。</li>
+</ol>
+<h3>丝印和数值怎样区分</h3>
+<p>左栏 <b>丝印查值</b> 支持双向查询。电阻的 <code>104</code> 和 <code>1003</code> 都是 100 kΩ，电容的 <code>104</code> 是 100 nF。E24、E96 表示优选值系列，无法据此断定公差。明确丝印请使用“标码”列与 R、C 位号。普通“器件值”列里的纯数字只提示可选解读，需自己确认。</p>
+</section>
+<section id="fix">
+<h2>04　遇到异常时</h2>
+<dl>
+<dt>缺少在线模型</dt><dd>NO_MODEL 只说明服务没给出可用图形。点“查商城”。符合条件的两脚贴片电阻或陶瓷电容可借用本库同封装模板。对照目标料号手册核对脚号、焊盘尺寸和间距后再确认。模板来源会记录在库中。</dd>
+<dt>同脚多焊盘</dt><dd>SPLIT 可查看源图与重复脚号。工具不会合并铜面、改号或写入。请按原厂图纸另行设计并验证。</dd>
+<dt>过孔、脚号或轮廓异常</dt><dd>若有“查看源图”入口，先看标记和脚号清单。VIA 请核对过孔接地与塞孔要求。PINS 请对照原理图和 PCB 分别独有的脚号，排查电气脚、固定脚或屏蔽壳。虚线和缺少开窗参数的提示需要回查原封装。诊断图仅供定位问题，不能用于制板。</dd>
+<dt>某一步耗时较久</dt><dd>导入中会显示当前步骤和已用秒数。启动 16.6 或取得许可可能需要等待。若提示 CAD_TIMEOUT，先确认该批停在哪一步，检查许可和运行环境，待工具恢复后点“继续导入”。请勿强行结束共享服务。</dd>
+<dt>配置路径或字段太长</dt><dd>个人 CIS 使用 Windows 本地编码的配置和有长度限制的 MDB 字段。路径无法保存或 <code>Schematic Part</code> 超长时，请保留原库，在短英文路径重新解压。提示其他字段超长时，可核对源资料或另选独立 OLB 库。遇到旧版留下的空配置，请关闭 Capture，仅备份并移走 JTC 提示的个人窗口文件，不要改日常配置。</dd>
+<dt>暂时不能下载</dt><dd>NETWORK、SERVICE 可稍后重试。ACCESS、LIMIT 时先检查权限或等待限流解除。两个模型来源都连不上时暂停新下载，其余库内已有件可继续处理。网络恢复后，在原核对单点“继续预检”，或在导入进度区点“继续 N 颗”。</dd>
+<dt>上次哪些料号失败了</dt><dd>点左栏“失败记录”。最近 100 次记录按料号合并，覆盖本机不同库。可按料号和最近错误码搜索。点“填入下载异常”只会合并当前筛选里的下载异常编号，随后还要预检。本库已有、需复核及曾提示 CIS 待同步的料号不会批量填入。原 BOM 的位号和额定要求请重新从原表核对。</dd>
+<dt>模型来自哪里</dt><dd>新件预检后可查看“模型来源”。优先查询 lceda.cn。若国内连接失败且 easyeda.com 返回匹配模型，同一窗口在 60 秒内优先尝试备用来源，随后恢复国内优先。切库或重启会清除该状态。</dd>
+<dt>库占用或不可写</dt><dd>导入前若发现另一批正在写同一个库，本批保留原输入。中途出现 LIBRARY_WRITE 时会暂停后续项，请检查磁盘空间、写入权限和硬链接支持，等待另一批结束再点“继续导入”。不需要结束 Cadence 服务。若见到“已入库，CIS 同步失败”，核对库后单独重试该料号。</dd>
+<dt>运行组件缺失</dt><dd>CAD_RUNTIME 表示 Windows 未能加载本机工具所需的组件。该批后续料号会暂停。先用体检指定正确的 16.6 安装目录，核对安装组件，特别是 <code>tools\fet\bin</code>。修复后重试，不要从其他版本拷贝 DLL。</dd>
+<dt>缺少模板或封装工具</dt><dd>首次创建个人 CIS 需要 <code>Benchacc_Allegro.dbc</code>。若该样例不可用，请检查 Capture 16.6 安装，或改用独立 OLB 目录。已有正确的个人 DBC 时不再依赖样例。<code>PCB_TOOLS</code> 只拦截缺少必要组件的封装。比如缺少 <code>Altium_Template1.brd</code> 时，需试板的异形焊盘会停止，普通贴片仍可导入。补齐组件后点“继续导入”，不要用手头的工程板替代试板模板。</dd>
+<dt>模型或脚号异常</dt><dd>IDENTITY、MISMATCH、PINS、CHANGED 应先确认来源和版本。PCB 或 SYMBOL 表示图形转换受阻。请保留错误码与可公开的最小样本。</dd>
+<dt>已入库但 CIS 待同步</dt><dd>先检查文件占用、驱动和个人数据源。排除原因后重试同一料号。不要直接删除库文件或重建索引。</dd>
+</dl>
+<p>体检、核对单和导入结果可复制脱敏摘要。默认省略料号和本机路径。反馈前先预览，勿发送整个诊断目录、CSV 核对单、账号、私库或工程文件。</p>
+</section>
+<section id="check">
+<h2>05　第一次试装的验收清单</h2>
+<p>在未装开发工具的另一台 Windows x64 电脑上，用独立空白工程核对。勾选仅供当前页面记录，反馈时可附脱敏摘要。</p>
+<label><input type="checkbox">完整解压后能启动，体检显示 16.6 工具和 32 位组件状态。</label>
+<label><input type="checkbox">Check-JTC.cmd 显示 FILES_OK。保留 build.txt 中的版本号用于反馈。</label>
+<label><input type="checkbox">C25804 预检图形正确，导入一次显示新增，再次导入显示复用。</label>
+<label><input type="checkbox">首次确认创建个人数据源后，按 Z 能搜索、放置、接线并重开原理图。</label>
+<label><input type="checkbox">测试板能找到封装，保存重开后脚号、焊盘和方向正确。</label>
+<label><input type="checkbox">退出个人窗口后，原有日常配置和设计没有变化。</label>
+<h3>升级与移除</h3>
+<p>试装目录首次入库后，再点“环境与库体检”。尚未注册数据源或已有同名数据源指向别处时，工具会在本机副本上读取 MDB 并核对符号和封装。看到“本目录 N 项”说明该目录的数据已核对。按 Z 仍由个人窗口使用的数据源决定，请勿覆盖其他目录的配置。</p>
+<p>先退出 JTC 和 CAD，保留原目录与 outputs 的完整备份。新版本解压到独立目录测试，不覆盖旧库。移除时只删除自己确认新建且不再使用的个人 DSN。请保留工程仍引用的库和备份。</p>
+</section>
+</html>
